@@ -1,0 +1,42 @@
+{{x}}
+
+
+<table border="1">
+
+    <tr>
+        <th>S.No</th>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>EMAIL</th>
+        <th>CITY</th>
+        
+    </tr>
+{% for i in x %}
+
+ <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.id}}</td>
+    <td>{{i.name}}</td>
+    <td>{{i.email}}</td>
+    <td>{{i.city}}</td>
+    
+
+ </tr>
+
+{% endfor %}
+</table>
+
+
+
+<!-- last5 -->
+
+{% comment %} {% for i in x %}
+   {{i}}
+
+{% endfor %}
+
+last5 = Student.objects.all() [::-1] [0:5] [::-1] {% endcomment %}
+
+{% comment %} last no {% endcomment %}
+
+{% comment %} last5 = Student.objects.all() [::-1] [0] {% endcomment %}
