@@ -1,0 +1,136 @@
+ {% extends 'base.html' %}
+
+{% block title %}Dashboard - {{ data.name }}{% endblock %}
+
+{% block content %}
+
+<h2>Profile Summary</h2>
+
+<div class="profile-details">
+
+  <p><span class="label">Email:</span> {{ data.email }}</p>
+  <p><span class="label">Contact:</span> {{ data.contact }}</p>
+  <p><span class="label">Id:</span> {{ data.id }}</p>
+
+</div>
+
+
+
+<div class="section document-link">
+
+  <h3>Uploaded Document:</h3>
+
+  {% if data.document %}
+    <a href="{{ data.document.url }}" download>📄 Download Your Document</a>
+
+  {% else %}
+    <p>No document uploaded.</p>
+
+  {% endif %}
+
+</div>
+
+
+<br/>
+
+
+{% if query %}
+
+  {% if success %}
+    <p style="color: green;">{{ success }}</p>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    Name: <input type="text" value="{{ data.name }}" readonly><br><br>
+    Email: <input type="text" value="{{ data.email }}" readonly><br><br>
+    Query: <input type="text" name="query" required><br><br>
+    <input type="submit" value="Submit Query">
+  </form>
+  
+{% endif %}
+
+
+
+{% if olddata %}
+
+
+  <form method="post">
+    {% csrf_token %}
+    Name: <input type="text" value="{{ data.name }}" readonly><br><br>
+    Email: <input type="text" value="{{ olddata.Email }}" readonly><br><br>
+    Query: <input type="text" name="query" value="{{ olddata.Query }}" required><br><br>
+    <input type="submit" value="Update">
+  </form>
+
+{% endif %}
+
+
+{% if showquery %}
+
+  <h2>Submitted Queries</h2>
+
+  {% if allquery %}
+  
+    <table border="1">
+
+      <tr>
+      <th>Sno.</th>
+      <th>Name</th>
+        <th>Email</th>
+        <th>Query</th>
+        <th>Delete</th>
+        <th>Update</th>
+      </tr>
+
+      {% for q in allquery %}
+      
+        <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{data.name}}</td>
+          <td>{{ q.Email }}</td>
+          <td>{{ q.Query }}</td>
+          <td><button ><a href="{% url 'delete' pk=data.id pke=q.id %}">Delete</a></button></td>
+          <td><button type="submit"><a href="{% url 'edit' pk=data.id pke=q.id %}">Update</a></button></td>
+        </tr>
+        
+      {% endfor %}
+
+    </table>
+
+  {% else %}
+    <p>No queries submitted yet.</p>
+
+  {% endif %}
+
+{% endif %}
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

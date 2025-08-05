@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2b5876, #4e4376);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 28px;
+            text-transform: uppercase;
+            color: #ffdd57;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .msg {
+            color: #ff4c4c;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background: #ffdd57;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #f7c600;
+        }
+
+        a {
+            color: #ffdd57;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .links {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    {% if msg %}
+        <p class="msg">{{ msg }}</p>
+    {% endif %}
+
+    <div class="links">
+        <a href="{% url 'register' %}">Register</a> | 
+        <a href="{% url 'login' %}">Login</a>
+    </div>
+
+    {% if register %}
+        <div class="container">
+            <h1>Registration Form</h1>
+            <form action="{% url 'registerdata' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <label>Enter Name:</label>
+                <input type="text" name="name" value="{{ name }}" />
+
+                <label>Enter Email:</label>
+                <input type="email" name="email" value="{{ email }}" />
+
+                <label>Enter Mobile Number:</label>
+                <input type="text" name="contact" value="{{ contact }}" />
+
+                <label>Image:</label>
+                <input type="file" name="image" />
+
+                <label>Document:</label>
+                <input type="file" name="document" />
+
+                <label>Password:</label>
+                <input type="password" name="pass" />
+
+                <label>Confirm Password:</label>
+                <input type="password" name="cpass" />
+
+                <input type="submit" value="Register" />
+            </form>
+        </div>
+    {% endif %}
+</body>
+</html>

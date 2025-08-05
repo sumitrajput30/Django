@@ -1,0 +1,212 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}User Dashboard{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #333;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #1f2937;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 1rem 0;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .main {
+      margin-left: 220px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .navbar {
+      background-color: #374151;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .navbar img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-left: 1rem;
+    }
+
+    .navbar .username {
+      margin-right: 1rem;
+      font-weight: bold;
+    }
+
+    .logout-btn {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      margin-left: 1rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .container h2 {
+      color: #1f2937;
+    }
+
+    .profile-details p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+    }
+
+    .profile-image img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .document-link a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .document-link a:hover {
+      text-decoration: underline;
+    }
+
+    .section {
+      margin-top: 2rem;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .navbar {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="#">About</a></li>
+      
+      <li><a href="{% url 'query' pk=data.id %}"> Query</a></li>
+      <li><a href="{% url 'showquery' pk=data.id %}">Show Query</a></li>
+    </ul>
+  </div>
+
+ 
+  <div class="main">
+    <div class="navbar">
+      <span class="username">{{ data.name }}</span>
+      {% if data.image %}
+        <img src="{{ data.image.url }}" alt="Profile Photo">
+      {% else %}
+        <img src="https://via.placeholder.com/40" alt="Profile Photo">
+      {% endif %}
+      <a href="{% url 'login' %}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="container">
+      {% block content %}
+
+      {% endblock %}
+    </div>
+  </div>
+
+</body>
+</html> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
