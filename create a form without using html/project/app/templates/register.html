@@ -1,0 +1,17 @@
+<!-- {{fm}} -->
+ <!-- <form action="" method="" enctype="">
+ {{form}}
+ <button type="submit">Register</button>
+
+ </form> -->
+
+<form action= "{% url 'register' %}" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+  <!-- {{form.as_p}} -->
+  <!-- {{form.as_ul}} -->
+  {{form.as_table}}
+  <!-- {{form.as_div}} -->
+
+ <button type="submit">Register</button>
+
+ </form>

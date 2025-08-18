@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% comment %} static folder export {% endcomment %}
+{% load static %}
+
+
+
+{% block title %}
+langing_page
+{% endblock %}
+
+{% comment %} css block {% endcomment %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+{% endblock %}
+
+{% block contect %}
+This Is landing Page Data
+{% endblock %}
